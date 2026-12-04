@@ -58,6 +58,14 @@ records the app's `pid`, so a file left behind by a crash can be detected.
 
 If TinyHand isn't running, opening any link launches it and then runs the command.
 
+## Linux and Windows (development preview)
+
+A Rust cross-platform implementation is being developed in [rust/](./rust/README.md). It targets Arch Linux and Windows 10/11 while preserving this original Swift/AppKit implementation as the macOS release path.
+
+The Rust preview currently includes a desktop UI prototype, basic drawing, pointer-style selection, settings persistence, platform detection, and a CI build matrix. It is not yet feature-complete: native click-through, global input hooks, global shortcuts, all 36 original hand assets, sound, automation links, launch-at-login, and update delivery still need platform-specific implementation and testing. In particular, do not use the preview as a screen-wide overlay until click-through support is complete.
+
+See [Arch Linux build instructions](./packaging/arch/README.md) and [Windows build instructions](./packaging/windows/README.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
