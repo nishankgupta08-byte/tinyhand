@@ -2,6 +2,9 @@ mod app;
 mod config;
 mod platform;
 
+#[cfg(test)]
+mod tests;
+
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
