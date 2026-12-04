@@ -1,0 +1,16 @@
+mod app;
+mod config;
+mod platform;
+
+fn main() -> eframe::Result<()> {
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_title("TinyHand")
+            .with_decorations(false)
+            .with_transparent(true)
+            .with_always_on_top()
+            .with_fullscreen(true),
+        ..Default::default()
+    };
+    eframe::run_native("TinyHand", options, Box::new(|_cc| Ok(Box::new(app::TinyHandApp::default()))))
+}
