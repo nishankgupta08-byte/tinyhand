@@ -52,9 +52,7 @@ impl eframe::App for TinyHandApp {
                 input.pointer.primary_released(),
                 input.key_pressed(egui::Key::Escape),
                 input.modifiers.command && input.key_pressed(egui::Key::Z),
-                input.modifiers.command
-                    && input.modifiers.shift
-                    && input.key_pressed(egui::Key::C),
+                input.modifiers.command && input.modifiers.shift && input.key_pressed(egui::Key::C),
             )
         });
 
@@ -75,7 +73,11 @@ impl eframe::App for TinyHandApp {
             }
             if down {
                 if let Some(pointer) = pos {
-                    if self.current.last().is_none_or(|last| last.distance(pointer) >= 1.5) {
+                    if self
+                        .current
+                        .last()
+                        .is_none_or(|last| last.distance(pointer) >= 1.5)
+                    {
                         self.current.push(pointer);
                     }
                 }
@@ -175,8 +177,7 @@ impl eframe::App for TinyHandApp {
                             .text("Pointer scale"),
                     );
                     ui.add(
-                        egui::Slider::new(&mut self.config.pen_width, 1.0..=12.0)
-                            .text("Pen width"),
+                        egui::Slider::new(&mut self.config.pen_width, 1.0..=12.0).text("Pen width"),
                     );
                     ui.horizontal(|ui| {
                         if ui.button("Save settings").clicked() {
@@ -188,7 +189,12 @@ impl eframe::App for TinyHandApp {
                         }
                     });
                     ui.label(egui::RichText::new(&self.status).small());
-                    ui.label(egui::RichText::new("Esc: toggle • Ctrl/Cmd+Z: undo • Ctrl/Cmd+Shift+C: clear").small());
+                    ui.label(
+                        egui::RichText::new(
+                            "Esc: toggle • Ctrl/Cmd+Z: undo • Ctrl/Cmd+Shift+C: clear",
+                        )
+                        .small(),
+                    );
                 });
         }
     }

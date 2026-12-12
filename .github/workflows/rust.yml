@@ -2,7 +2,7 @@ name: Rust cross-platform
 
 on:
   push:
-    branches: [feat/rust-cross-platform]
+    branches: [main, feat/rust-cross-platform]
     paths: ['rust/**', 'packaging/**', '.github/workflows/rust.yml']
   pull_request:
     paths: ['rust/**', 'packaging/**', '.github/workflows/rust.yml']
