@@ -15,5 +15,9 @@ fn main() -> eframe::Result<()> {
             .with_inner_size([900.0, 600.0]),
         ..Default::default()
     };
-    eframe::run_native("TinyHand", options, Box::new(|_cc| Ok(Box::new(app::TinyHandApp::default()))))
+    eframe::run_native(
+        "TinyHand",
+        options,
+        Box::new(|_cc| Ok(Box::new(app::TinyHandApp::default()))),
+    )
 }
